@@ -1,0 +1,19 @@
+$ llm-model-duel llama3 mistral --prompt "Explain the difference between a process and a thread in one paragraph."
+
+─────────────────────── LLM Model Duel  llama3 vs mistral ───────────────────────
+Prompt: Explain the difference between a process and a thread in one paragraph.
+
+╭──────────────── llama3 ─────────────────╮ ╭──────────────── mistral ────────────────╮
+│ A process is an independent program in  │ │ A process is an isolated execution      │
+│ execution with its own memory space,    │ │ environment managed by the OS, with its │
+│ file handles, and system resources.     │ │ own address space and resources. A      │
+│ Threads, on the other hand, are lighter │ │ thread is a lighter unit of execution   │
+│ units of execution that share the same  │ │ that lives within a process and shares  │
+│ address space within a process, allowing│ │ its memory. Multiple threads in a       │
+│ for concurrent execution of multiple   │ │ process can run in parallel (on multi-  │
+│ tasks while sharing data efficiently.   │ │ core CPUs) and communicate via shared   │
+│ Context-switching between threads is    │ │ memory, making them efficient but also  │
+│ cheaper than between processes because  │ │ prone to race conditions if not properly│
+│ they don't require a full address-space │ │ synchronized.                           │
+│ switch.                                 │ │                                         │
+╰────────────────── 3.41s ───────────────╯ ╰────────────────── 2.87s ───────────────╯
